@@ -6,10 +6,6 @@ quotes, copy rules, per-register thresholds) all still bind.
 
 Fact classes: MEASURED / CITED / ESTIMATE / CONJECTURED, as in the handoff.
 
-**Status 2026-08-25: D0 is DONE** — `scripts/build_v3.py` ran; balanced file probes: register-only
-**0.536**, length-only **0.536**, single-label share 0.811 → **0.0** (116,775 docs,
-`artifacts/MANIFEST.json` → `v3_build`). The paragraph below records why it was needed.
-
 **Why v3 exists (MEASURED, `artifacts/corpus_probes.json`, 2026-08-25):** a register-tag-only
 classifier scores **0.989 AUROC** on v2; length alone scores 0.705; 81% of docs live in single-label
 registers. Any model trained on v2 can look great without reading the writing. v3 is the corpus that
@@ -121,17 +117,6 @@ T≈0.7 default and T=1.0 + repetition penalty; record `decoding` per row.
 request-count-bound on the existing gateways, so batch by register and let it run for days; nothing
 GPU-shaped is blocked on it. Priority order if the budget squeezes: `continue` and `antislop` first
 (they feed the span head and the hard-positive cell), then `humanize`, `polish`, the rest.
-
-**Free AI-side volume first: the Nemotron 3 Ultra release** (CITED, checked 2026-08-25). NVIDIA
-shipped Nemotron 3 Ultra's training data under permissive terms (OpenMDW-1.1 / CC-BY mix, some
-subsets gated behind an HF approval click). Two parts fit this project: the Nemotron-CC synthetic
-web *rephrasings* (LLM-rewritten web pages — the `rewrite` method in our register, at enormous
-scale) and the post-training responses, which add generator families we lack (Qwen3-235B,
-DeepSeek-V3/V4-Pro, GPT-OSS-120B, Nemotron itself), each recorded per dataset — ideal for
-unseen-generator holdouts. Sample ~40–60k docs. **Asymmetric-trust rule:** their synthetic side is
-safely AI-labeled; their "organic" side spans 2013–2025 and post-2022 crawl contains wild AI text,
-so it is never used as human training data unless dated pre-2022. This shrinks the paid campaign to
-the methods no release ships: `continue`, `polish`, `antislop`, `humanize`.
 
 **Human-side additions** (from `docs/HUMAN-CORPUS.md`): human-slop from C4-2019 (marketing/SEO/press,
 ODC-BY) ~20k docs; Stack Exchange + pre-2022 Wikipedia revisions for timestamped bulk; ICNALE +
